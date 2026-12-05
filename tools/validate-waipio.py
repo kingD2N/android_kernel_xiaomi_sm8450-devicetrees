@@ -267,7 +267,7 @@ def check_zeus_baseline(path, baseline):
     return {'regulators': len(old), 'fixed_reservations': len(old_memory)}
 
 
-waipio_boards = ['zeus', 'cupid']
+waipio_boards = ['zeus', 'cupid', 'ingres']
 cape_boards = ['diting', 'mayfly', 'mondrian', 'thor', 'unicorn', 'zizhan']
 names = (
     ['waipio', 'waipio-v2', 'cape', 'ukee']

@@ -1,0 +1,23 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,camcc-waipio.h>
+#include <dt-bindings/clock/qcom,gcc-waipio.h>
+#include <dt-bindings/interconnect/qcom,waipio.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+#include "ingres-sm8450.dtsi"
+#include "ingres-wl2866d.dtsi"
+
+#include "audio/ingres-audio-mtp.dtsi"
+#include "camera/ingres-sm8450-camera-sensor.dtsi"
+#include "display/display/ingres-sde-display-mtp.dtsi"
+
+/ {
+	model = "Ingres based on Qualcomm Technologies, Inc SM8450";
+	compatible = "qcom,waipio-mtp", "qcom,waipio", "qcom,mtp";
+	qcom,msm-id = <457 0x10000>, <457 0x20000>;
+	qcom,board-id = <0x10008 0>, <0x03010008 0x03>;
+	xiaomi,miboard-id = <0x4 0>;
+};

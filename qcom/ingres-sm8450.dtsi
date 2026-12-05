@@ -926,4 +926,20 @@
 	};
 };
 
-
+/*
+ * ingres: daftar partisi vbmeta untuk init tahap 1 (sama seperti waipio 5.10).
+ * Tanpa node ini init tidak menunggu vbmeta_b (ada di LUN sde yang muncul
+ * belakangan di 6.6), sehingga AVB gagal ("Device path not found:
+ * /dev/block/by-name/vbmeta_b") dan HP reboot ~4 detik setelah kernel start.
+ */
+/ {
+	firmware {
+		android {
+			compatible = "android,firmware";
+			vbmeta {
+				compatible = "android,vbmeta";
+				parts = "vbmeta,boot,system,vendor,dtbo,recovery";
+			};
+		};
+	};
+};

@@ -547,6 +547,15 @@
 	regulator-min-microvolt = <3300000>;
 	regulator-max-microvolt = <3300000>;
 	qcom,init-voltage = <3300000>;
+	/*
+	 * Catu daya sensor sidik jari. HAL FPC memilih konfigurasi daya 3V3 yang
+	 * di ingres tidak punya GPIO saklar, jadi tidak ada driver yang memegang
+	 * L7C dan kernel 6.6 mematikannya setelah boot. TA lalu mendapat
+	 * FPC_ERROR_SENSOR pada capture pertama dan pemulihan daya HAL me-reset
+	 * HP. Biarkan tetap menyala seperti yang ditinggalkan bootloader.
+	 */
+	regulator-boot-on;
+	regulator-always-on;
 };
 &soc {
 	fingerprint_goodix {
